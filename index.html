@@ -15,8 +15,7 @@
     --accent:#f0a04b; --accent2:#e07a3f; --text:#fdf6ec;
     --muted:#c9b8a3; --glow:rgba(240,160,75,.35);
   }
-  
-  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth;}
   *{box-sizing:border-box;margin:0;padding:0}
   
   body{
@@ -29,24 +28,19 @@
     transition: background 0.6s ease, color 0.6s ease;
   }
 
-  .top-bar { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 12px; align-items: center;}
-  
-  .hint-text {
-    text-align: center;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--accent);
-    animation: pulse 2s infinite;
-    text-shadow: 0 0 10px var(--glow);
+  .back-to-main {
+      position: fixed; top: 20px; left: 20px; background-color: #1a1512;
+      color: #d4af37; padding: 10px 20px; border-radius: 30px;
+      text-decoration: none; font-family: 'Georgia', serif; font-size: 14px;
+      border: 1px solid #4a3b2f; box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      transition: all 0.3s ease; z-index: 9999;
   }
-  @keyframes pulse {
-    0% { opacity: 0.7; transform: translateY(0); }
-    50% { opacity: 1; transform: translateY(-3px); }
-    100% { opacity: 0.7; transform: translateY(0); }
-  }
+  .back-to-main:hover { background-color: #d4af37; color: #1a1512; transform: translateY(-2px); }
 
+  .top-bar { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 12px; }
+  
   .albums-nav { 
-    display: flex; gap: 8px; justify-content: center; width: 100%;
+    display: flex; gap: 8px; justify-content: center; 
     background: rgba(0,0,0,0.2); padding: 8px; border-radius: 20px; 
     border: 2px solid rgba(255,255,255,.1); 
     transition: border-color 0.6s ease;
@@ -59,88 +53,42 @@
   }
   .albums-nav button:not(.active) { border-color: rgba(255,255,255,.1); }
   .albums-nav button:not(.active):hover { border-color: var(--accent); color: var(--text); }
-  .albums-nav button.active { 
-    background: linear-gradient(135deg,var(--accent),var(--accent2)); 
-    color: #fff; 
-    box-shadow: 0 4px 15px var(--glow); 
-    border-color: transparent;
-  }
+  .albums-nav button.active { background: linear-gradient(135deg,var(--accent),var(--accent2)); color: #fff; box-shadow: 0 4px 15px var(--glow); border-color: transparent; }
 
   .album { text-align:center; display:flex; flex-direction:column; align-items:center; gap:16px; width:100%; max-width:600px; }
-  .album__cover { width:min(280px,72vw); aspect-ratio:1/1; border-radius:22px; object-fit:cover; box-shadow:0 24px 70px var(--glow); border:2px solid rgba(255,255,255,.2); pointer-events: none; transition: box-shadow 0.6s ease, border-color 0.6s ease; }
-  .album__title { font-size:clamp(26px,6vw,44px); font-weight:800; letter-spacing:.02em; color: #fff; text-shadow: 0 0 20px var(--glow); line-height: 1.1; }
-  .album__sub { color:var(--accent); font-size:16px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; transition: color 0.6s ease; }
-
-  .carousel { width:100%; max-width:960px; display:flex; gap:18px; overflow-x:auto; padding:10px 8px 20px; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:var(--accent) transparent; }
-  .carousel::-webkit-scrollbar { height:8px; }
-  .carousel::-webkit-scrollbar-thumb { background:var(--accent); border-radius:4px; transition: background 0.6s ease; }
+  .album__cover { width:min(280px,72vw); aspect-ratio:1/1; border-radius:22px; object-fit:cover; box-shadow:0 24px 70px var(--glow); border:2px solid rgba(240,160,75,.3); pointer-events: none; transition: box-shadow 0.5s ease, border-color 0.5s ease; }
+  .album__title { font-size:clamp(28px,6vw,48px); font-weight:800; letter-spacing:-.02em; background:linear-gradient(135deg, var(--text), var(--accent)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; line-height:1.1; transition: background 0.5s ease; }
+  .album__sub { color:var(--muted); font-size:16px; font-style:italic; transition: color 0.5s ease; }
   
-  .track { flex:0 0 auto; width:170px; scroll-snap-align:center; background:var(--card); border-radius:18px; padding:10px; cursor:pointer; transition:transform .2s, box-shadow .2s, border-color .2s, background 0.6s ease; border:2px solid transparent; text-align:center; }
+  .carousel { width:100%; max-width:960px; display:flex; gap:18px; overflow-x:auto; padding:10px 8px 20px; scrollbar-width:thin; scrollbar-color:var(--accent) transparent; }
+  .carousel::-webkit-scrollbar { height:8px; }
+  .carousel::-webkit-scrollbar-thumb { background:var(--accent); border-radius:4px; transition: background 0.5s ease; }
+  .track { flex:0 0 auto; width:170px; background:var(--card); border-radius:18px; padding:10px; cursor:pointer; transition:transform .2s, box-shadow .2s, border-color .2s, background 0.5s ease; border:2px solid transparent; text-align:center; scroll-margin-bottom: 260px; }
   .track:hover { transform:translateY(-6px); }
   .track.active { border-color:var(--accent); box-shadow:0 0 0 4px rgba(255,255,255,.1), 0 12px 30px var(--glow); }
-  
   .track__cover { width:100%; aspect-ratio:1/1; border-radius:12px; object-fit:cover; display:block; margin-bottom:10px; background:var(--bg2); pointer-events: none; }
-  .track__num { font-size:11px; color:var(--accent); font-weight:800; letter-spacing:.1em; margin-bottom:2px; transition: color 0.6s ease; }
+  .track__num { font-size:11px; color:var(--accent); font-weight:700; letter-spacing:.08em; margin-bottom:2px; transition: color 0.5s ease; }
   .track__name { font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   
-  .player { width:100%; max-width:600px; background:var(--card); border-radius:22px; padding:20px; display:flex; flex-direction:column; gap:14px; box-shadow:0 12px 40px rgba(0,0,0,.45); border:1px solid rgba(255,255,255,.1); transition: background 0.6s ease, border-color 0.6s ease; }
+  .player { width:100%; max-width:600px; background:var(--card); border-radius:22px; padding:20px; display:flex; flex-direction:column; gap:14px; box-shadow:0 12px 40px rgba(0,0,0,.45); border:1px solid rgba(240,160,75,.15); transition: background 0.5s ease, border-color 0.5s ease; position: sticky; bottom: 10px; z-index: 10;}
   .player__now { display:flex; align-items:center; gap:14px; }
-  .player__cover { width:68px; height:68px; border-radius:14px; object-fit:cover; background:var(--bg2); border:1px solid var(--accent); pointer-events: none; transition: border-color 0.6s ease; }
+  .player__cover { width:68px; height:68px; border-radius:14px; object-fit:cover; background:var(--bg2); border:1px solid rgba(240,160,75,.25); pointer-events: none; transition: border-color 0.5s ease; }
   .player__info { overflow:hidden; flex:1; }
   .player__title { font-weight:700; font-size:15px; line-height:1.25; margin-bottom:2px; }
-  .player__artist { color:var(--muted); font-size:13px; transition: color 0.6s ease; }
+  .player__artist { color:var(--muted); font-size:13px; transition: color 0.5s ease; }
   .player audio { width:100%; outline: none; }
-  
   .player__nav { display:flex; justify-content:center; gap:12px; }
-  .player__nav button { background:linear-gradient(135deg,var(--accent),var(--accent2)); border:none; color:#fff; padding:10px 22px; border-radius:12px; font-weight:700; cursor:pointer; transition:filter .15s, background 0.6s ease; }
+  .player__nav button { background:linear-gradient(135deg,var(--accent),var(--accent2)); border:none; color:#0f141a; padding:10px 22px; border-radius:12px; font-weight:700; cursor:pointer; transition:filter .15s, background 0.5s ease; }
   .player__nav button:hover { filter:brightness(1.1); }
 </style>
 </head>
 <body>
-<!-- Кнопка возврата на главную -->
+
 <a href="https://warmlight-music.github.io/my-music/" class="back-to-main">
     ← Вернуться  
 </a>
 
-<style>
-    .back-to-main {
-        position: fixed;
-        top: 20px; /* Опустили кнопку вниз, чтобы не мешать переключателю языка */
-        left: 20px;
-        background-color: #1a1512; /* Темный фон, как на скриншоте */
-        color: #d4af37;
-        padding: 10px 20px;
-        border-radius: 30px;
-        text-decoration: none;
-        font-family: 'Georgia', serif;
-        font-size: 14px;
-        border: 1px solid #4a3b2f;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-        transition: all 0.3s ease;
-        z-index: 9999;
-    }
-
-    .back-to-main:hover {
-        background-color: #d4af37;
-        color: #1a1512;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
-    }
-    
-    /* Для мобильных телефонов можно сделать ее чуть меньше */
-    @media (max-width: 768px) {
-        .back-to-main {
-            top: 20px; /* На телефоне шапка может быть чуть меньше */
-            left: 10px;
-            padding: 8px 15px;
-            font-size: 12px;
-        }
-    }
-</style>
   <div class="top-bar">
-    <!-- Вот она, подсказка! -->
-    <div class="hint-text">👇 У нас есть ещё один том! 👇</div>
-    
     <div class="albums-nav" id="albumsNav">
       <button class="active" data-album="0">Том 1: Очевидное</button>
       <button data-album="1">Том 2: Светлое</button>
@@ -148,7 +96,7 @@
   </div>
 
   <section class="album">
-    <img class="album__cover" id="albumCover" src="cover-1.jpg" alt="Обложка">
+    <img class="album__cover" id="albumCover" src="cover-1.jpg" alt="Album Cover">
     <h1 class="album__title" id="albumTitle">Очевидное</h1>
     <p class="album__sub" id="albumSub">Из раннего • Том 1</p>
   </section>
@@ -175,29 +123,17 @@
     {
       id: 0, title: "Очевидное", subtitle: "Из раннего • Том 1", cover: "cover-1.jpg", theme: "",
       tracks: [
-        "Очевидный ответ",
-        "Хрупкий баланс",
-        "Тихая преданность",
-        "Дистанция помощи",
-        "Единство Красоты",
-        "Шёпот сердца",
-        "Главный разговор",
-        "Закрытая дверь"
+        "Очевидный ответ", "Хрупкий баланс", "Тихая преданность", "Дистанция помощи",
+        "Единство Красоты", "Шёпот сердца", "Главный разговор", "Закрытая дверь"
       ]
     },
     {
       id: 1, title: "Светлое", subtitle: "Из раннего • Том 2", cover: "cover-2.jpg", theme: "theme-light",
       tracks: [
-        "Всё для тебя",
-        "Счастье быть рядом",
-        "Право на искренность",
-        "Сила в поступках",
-        "Просто слышать",
-        "Беречь тепло",
-        "Тихая беседа",
-        "Секунды до встречи",
-        "Запах варенья",
-        "Тот, кто выбрал тебя"
+        "Всё для тебя", "Счастье быть рядом", "Право на искренность", "Сила в поступках",
+        "Просто слышать", "Беречь тепло", "Тихая беседа", "Секунды до встречи",
+        "Запах варенья", "Тот, кто выбрал тебя", 
+        "Отец", "Твоё тепло" // Новые треки (станут 19 и 20)
       ]
     }
   ];
@@ -219,6 +155,7 @@
   const pad = (n) => String(n).padStart(2,'0');
   
   const getFileIndex = (trackIndex) => {
+    // Если Том 1, то индекс + 1 (01-08). Если Том 2, то индекс + 9 (09-20)
     return currentAlbumIndex === 0 ? trackIndex + 1 : trackIndex + 9;
   };
 
@@ -229,7 +166,7 @@
   
   const songPath = (trackIndex) => {
     const fileNum = pad(getFileIndex(trackIndex));
-    return `${fileNum}.mp3`;
+    return `songs/ru${fileNum}.mp3`; // Если музыка в корне, убери "songs/"
   };
 
   function renderCarousel(){
@@ -271,8 +208,14 @@
     playerCover.src = coverPath(i);
     playerTitle.textContent = trackName;
 
-    [...carousel.querySelectorAll('.track')].forEach((el, idx) => el.classList.toggle('active', idx === i));
-    carousel.children[i]?.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+    [...carousel.querySelectorAll('.track')].forEach((el, idx) => {
+      const isCurrent = idx === i;
+      el.classList.toggle('active', isCurrent);
+      
+      if (isCurrent) {
+        el.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+      }
+    });
 
     audio.src = songPath(i);
     audio.play().catch(()=>{});
