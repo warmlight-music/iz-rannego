@@ -166,7 +166,7 @@
   
   const songPath = (trackIndex) => {
     const fileNum = pad(getFileIndex(trackIndex));
-    return `songs/ru${fileNum}.mp3`; // Если музыка в корне, убери "songs/"
+    return `${fileNum}.mp3`; // Если музыка в корне, убери "songs/"
   };
 
   function renderCarousel(){
